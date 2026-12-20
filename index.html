@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Autokey Vigenère Cipher | AutoKeyCrypt</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVIGATION ================= -->
+
+    <header>
+        <nav class="navbar">
+
+            <h2 class="logo">AutoKey<span>Crypt</span></h2>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#encryption">Encryption</a></li>
+                <li><a href="#decryption">Decryption</a></li>
+                <li><a href="#working">Working</a></li>
+                <li><a href="#attacks">Attacks</a></li>
+                <li><a href="#limitations">Limitations</a></li>
+                <li><a href="#countermeasures">Protection</a></li>
+                <li><a href="#applications">Applications</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+
+    <!-- ================= HOME ================= -->
+
+    
+
+            <!-- ================= HOME ================= -->
+
+<section id="home" class="home">
+
+    <div class="home-content">
+
+        <div class="hero-text">
+
+            <p class="tagline">
+                <span class="status-dot"></span>
+                INFORMATION SECURITY PROJECT
+            </p>
+
+            <h1>
+                Explore the World of
+                <span>Autokey Vigenère Cipher</span>
+            </h1>
+
+            <h3>
+                Encrypt. Decrypt. Understand.
+            </h3>
+
+            <p>
+                Discover the fascinating world of classical
+                cryptography. Learn how the Autokey Vigenère
+                Cipher transforms ordinary messages into
+                encrypted text using a secret key and plaintext.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#encryption" class="btn">
+                    Start Encryption
+                </a>
+
+                <a href="#working" class="btn btn-outline">
+                    Explore Algorithm
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-card">
+
+            <div class="card-top">
+                <span class="card-dot"></span>
+                AUTOKEY CIPHER
+            </div>
+
+            <h3>How Encryption Works</h3>
+
+            <div class="cipher-preview">
+
+                <div class="preview-item">
+                    <small>PLAINTEXT</small>
+                    <strong>HELLO</strong>
+                </div>
+
+                <div class="preview-item">
+                    <small>INITIAL KEY</small>
+                    <strong>KEY</strong>
+                </div>
+
+                <div class="preview-item">
+                    <small>EXTENDED KEY</small>
+                    <strong>KEYHE</strong>
+                </div>
+
+                <div class="preview-item result">
+                    <small>CIPHERTEXT</small>
+                    <strong>RIJSS</strong>
+                </div>
+
+            </div>
+
+            <p class="card-note">
+                A simple demonstration of plaintext-autokey encryption.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FEATURES ================= -->
+
+<section class="features">
+
+    <div class="feature-card">
+        <span class="feature-number">01</span>
+        <h3>Message Encryption</h3>
+        <p>Convert readable text into encrypted messages.</p>
+        <a href="#encryption">Explore →</a>
+    </div>
+
+    <div class="feature-card">
+        <span class="feature-number">02</span>
+        <h3>Message Decryption</h3>
+        <p>Recover original messages using the secret key.</p>
+        <a href="#decryption">Explore →</a>
+    </div>
+
+    <div class="feature-card">
+        <span class="feature-number">03</span>
+        <h3>Cryptographic Security</h3>
+        <p>Understand cipher weaknesses and security attacks.</p>
+        <a href="#attacks">Explore →</a>
+    </div>
+
+    </section>
+
+
+    <!-- ================= ENCRYPTION ================= -->
+
+    <section id="encryption" class="section">
+
+        <h2>Message Encryption</h2>
+
+        <p class="subtitle">
+            Convert your plaintext into encrypted ciphertext.
+        </p>
+
+        <div class="cipher-box">
+
+            <label for="plainText">
+                Enter Plaintext
+            </label>
+
+            <textarea
+                id="plainText"
+                placeholder="Write your message here..."
+            ></textarea>
+
+
+            <label for="encryptKey">
+                Enter Initial Secret Key
+            </label>
+
+            <input
+                type="text"
+                id="encryptKey"
+                placeholder="Enter your key..."
+            >
+
+
+            <button id="encryptBtn">
+                Encrypt Message
+            </button>
+
+
+            <label for="cipherText">
+                Encrypted Ciphertext
+            </label>
+
+            <textarea
+                id="cipherText"
+                readonly
+                placeholder="Encrypted message appears here..."
+            ></textarea>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= DECRYPTION ================= -->
+
+    <section id="decryption" class="section">
+
+        <h2>Message Decryption</h2>
+
+        <p class="subtitle">
+            Recover your original message from ciphertext.
+        </p>
+
+        <div class="cipher-box">
+
+            <label for="encryptedInput">
+                Enter Ciphertext
+            </label>
+
+            <textarea
+                id="encryptedInput"
+                placeholder="Enter encrypted message..."
+            ></textarea>
+
+
+            <label for="decryptKey">
+                Enter Original Initial Key
+            </label>
+
+            <input
+                type="text"
+                id="decryptKey"
+                placeholder="Enter your key..."
+            >
+
+
+            <button id="decryptBtn">
+                Decrypt Message
+            </button>
+
+
+            <label for="decryptedOutput">
+                Decrypted Plaintext
+            </label>
+
+            <textarea
+                id="decryptedOutput"
+                readonly
+                placeholder="Decrypted message appears here..."
+            ></textarea>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= WORKING PRINCIPLE ================= -->
+
+    <section id="working" class="section">
+
+        <h2>
+            Working Principle of Autokey Vigenère Cipher
+        </h2>
+
+        <p class="subtitle">
+            Understand how the encryption and decryption algorithms work.
+        </p>
+
+        <div class="info-content">
+
+
+            <h3>1. Introduction</h3>
+
+            <p>
+                The Autokey Vigenère Cipher is a classical
+                polyalphabetic substitution cipher. It uses
+                an initial secret key and extends the keystream
+                using plaintext characters.
+            </p>
+
+            <p>
+                Unlike the ordinary Vigenère Cipher, which
+                repeats its initial key, the plaintext-autokey
+                variant appends plaintext characters to the
+                initial key.
+            </p>
+
+
+            <h3>2. How the Algorithm Works</h3>
+
+            <p>
+                The encryption process follows these steps:
+            </p>
+
+            <ol>
+                <li>Take the original plaintext message.</li>
+                <li>Choose an initial secret key.</li>
+                <li>Extend the key using plaintext characters.</li>
+                <li>Convert letters into numbers from 0 to 25.</li>
+                <li>Add plaintext and keystream values.</li>
+                <li>Apply modulo 26 to obtain ciphertext.</li>
+            </ol>
+
+
+            <h3>3. Encryption Example</h3>
+
+            <p><strong>Plaintext:</strong> HELLO</p>
+
+            <p><strong>Initial Key:</strong> KEY</p>
+
+            <p><strong>Extended Keystream:</strong> KEYHE</p>
+
+
+            <table>
+
+                <tr>
+                    <th>Position</th>
+                    <th>1</th>
+                    <th>2</th>
+                    <th>3</th>
+                    <th>4</th>
+                    <th>5</th>
+                </tr>
+
+                <tr>
+                    <td>Plaintext</td>
+                    <td>H</td>
+                    <td>E</td>
+                    <td>L</td>
+                    <td>L</td>
+                    <td>O</td>
+                </tr>
+
+                <tr>
+                    <td>Keystream</td>
+                    <td>K</td>
+                    <td>E</td>
+                    <td>Y</td>
+                    <td>H</td>
+                    <td>E</td>
+                </tr>
+
+                <tr>
+                    <td>Ciphertext</td>
+                    <td>R</td>
+                    <td>I</td>
+                    <td>J</td>
+                    <td>S</td>
+                    <td>S</td>
+                </tr>
+
+            </table>
+
+
+            <p>
+                Final encrypted message:
+                <strong>RIJSS</strong>
+            </p>
+
+
+            <h3>4. Encryption Formula</h3>
+
+            <div class="formula">
+                C = (P + K) mod 26
+            </div>
+
+            <p>
+                C = Ciphertext value<br>
+                P = Plaintext value<br>
+                K = Keystream value
+            </p>
+
+
+            <h3>5. Decryption Formula</h3>
+
+            <div class="formula">
+                P = (C - K + 26) mod 26
+            </div>
+
+            <p>
+                During decryption, the keystream is reconstructed
+                using the initial key and the plaintext characters
+                recovered so far.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= ATTACKS ================= -->
+
+    <section id="attacks" class="section">
+
+        <h2>Cryptographic Attacks</h2>
+
+        <p class="subtitle">
+            Understanding different techniques attackers may use
+            to compromise the Autokey Vigenère Cipher.
+        </p>
+
+        <div class="info-content">
+
+
+            <h3>1. Brute-Force Attack</h3>
+
+            <p>
+                A brute-force attack involves trying different
+                possible initial keys until the correct plaintext
+                is discovered.
+            </p>
+
+            <p><strong>Impact:</strong></p>
+
+            <ul>
+                <li>Short keys can be guessed more easily.</li>
+                <li>Confidential messages may be exposed.</li>
+                <li>Small key spaces make exhaustive searching practical.</li>
+            </ul>
+
+
+            <h3>2. Frequency Analysis Attack</h3>
+
+            <p>
+                Frequency analysis studies the occurrence of
+                letters in ciphertext. Although plaintext Autokey
+                reduces the simple repetition patterns found in
+                ordinary Vigenère, statistical clues may still
+                assist an attacker, especially with sufficient
+                ciphertext and language knowledge.
+            </p>
+
+            <p><strong>Impact:</strong></p>
+
+            <ul>
+                <li>Language patterns may provide useful clues.</li>
+                <li>Statistical information may assist cryptanalysis.</li>
+                <li>It may help an attacker identify likely plaintext.</li>
+            </ul>
+
+
+            <h3>3. Known-Plaintext Attack</h3>
+
+            <p>
+                In a known-plaintext attack, an attacker knows
+                some original plaintext and its corresponding
+                ciphertext. The attacker can calculate the
+                corresponding keystream values using:
+            </p>
+
+            <div class="formula">
+                K = (C - P + 26) mod 26
+            </div>
+
+            <p><strong>Impact:</strong></p>
+
+            <ul>
+                <li>Corresponding keystream values can be recovered.</li>
+                <li>Known plaintext reveals information about the cipher.</li>
+                <li>If the initial key positions are known, the initial key can be exposed.</li>
+            </ul>
+
+
+            <h3>4. Chosen-Plaintext Attack</h3>
+
+            <p>
+                In a chosen-plaintext attack, an attacker can
+                select a message and obtain its encrypted
+                ciphertext. By selecting carefully designed
+                messages, the attacker can study the encryption
+                process and obtain information about the key.
+            </p>
+
+            <p><strong>Impact:</strong></p>
+
+            <ul>
+                <li>Initial key information may be exposed.</li>
+                <li>The encryption process can be studied.</li>
+                <li>Predictable implementations become easier to analyze.</li>
+            </ul>
+
+
+            <h3>5. Ciphertext-Only Attack</h3>
+
+            <p>
+                In this attack, an attacker has access only to
+                encrypted messages and does not know their
+                corresponding plaintext or initial key.
+                The attacker studies the ciphertext to discover
+                statistical and structural information.
+            </p>
+
+            <p><strong>Impact:</strong></p>
+
+            <ul>
+                <li>Language patterns may provide clues.</li>
+                <li>Repeated message structures may reveal information.</li>
+                <li>Long ciphertexts may provide more material for analysis.</li>
+            </ul>
+
+
+            <h3>6. Key-Reuse Attack</h3>
+
+            <p>
+                If the same initial key is reused for multiple
+                messages, the first key-length portions of their
+                keystreams are identical. Comparing these
+                ciphertext portions can reveal relationships
+                between the original messages.
+            </p>
+
+            <p><strong>Impact:</strong></p>
+
+            <ul>
+                <li>Relationships between messages may be discovered.</li>
+                <li>Information about plaintext may be exposed.</li>
+                <li>Reusing keys increases cryptographic risk.</li>
+            </ul>
+
+
+            <h3>7. Ciphertext Manipulation Attack</h3>
+
+            <p>
+                The cipher does not provide integrity protection.
+                An attacker may modify ciphertext characters
+                during transmission. Since encryption uses
+                modular addition, changing ciphertext values
+                can affect the decrypted plaintext.
+            </p>
+
+            <p><strong>Impact:</strong></p>
+
+            <ul>
+                <li>Decrypted messages may be modified.</li>
+                <li>Recipients cannot reliably detect tampering.</li>
+                <li>Message integrity can be compromised.</li>
+            </ul>
+
+
+            <h3>8. Weak-Key Attack</h3>
+
+            <p>
+                An attacker may target predictable initial keys
+                such as common words, names or simple sequences.
+                Such keys have less effective security than
+                unpredictable keys.
+            </p>
+
+            <p><strong>Impact:</strong></p>
+
+            <ul>
+                <li>Key guessing becomes easier.</li>
+                <li>Dictionary-based guessing may succeed.</li>
+                <li>Encrypted information may be recovered.</li>
+            </ul>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= LIMITATIONS ================= -->
+
+    <section id="limitations" class="section">
+
+        <h2>Limitations and Drawbacks</h2>
+
+        <p class="subtitle">
+            Understanding the weaknesses and restrictions
+            of the Autokey Vigenère Cipher.
+        </p>
+
+        <div class="info-content">
+
+
+            <h3>1. Vulnerability to Cryptanalysis</h3>
+
+            <p>
+                The cipher is vulnerable to different cryptographic
+                analysis techniques. Its mathematical structure
+                can reveal information about encrypted messages.
+            </p>
+
+
+            <h3>2. Weak Initial Keys</h3>
+
+            <p>
+                Short, predictable or commonly used initial keys
+                can make the cipher easier to attack.
+            </p>
+
+
+            <h3>3. Known-Plaintext Weakness</h3>
+
+            <p>
+                If an attacker knows some original plaintext
+                and its corresponding ciphertext, information
+                about the keystream can be obtained.
+            </p>
+
+
+            <h3>4. No Authentication</h3>
+
+            <p>
+                The cipher does not provide message authentication.
+                It cannot reliably detect whether encrypted
+                information has been modified.
+            </p>
+
+
+            <h3>5. Limited Character Support</h3>
+
+            <p>
+                Traditional implementations generally operate
+                on the English alphabet from A to Z and need
+                additional handling for other characters.
+            </p>
+
+
+            <h3>6. Not Suitable for Modern Security</h3>
+
+            <p>
+                It is a historical encryption technique and
+                should not be used to protect sensitive modern
+                information.
+            </p>
+
+
+            <h3>7. Predictable Keystream</h3>
+
+            <p>
+                In plaintext Autokey, the keystream is extended
+                using previous plaintext characters. Therefore,
+                it is not generated from an independent source
+                of cryptographically secure randomness.
+            </p>
+
+
+            <h3>8. Initial Key Dependency</h3>
+
+            <p>
+                The security of the cipher depends heavily on
+                the initial secret key. If the initial key is
+                discovered, the attacker can reconstruct the
+                keystream and decrypt the message.
+            </p>
+
+
+            <h3>9. Key-Reuse Risk</h3>
+
+            <p>
+                Reusing the same initial key for different
+                messages creates identical keystream portions
+                at the beginning of those messages. This can
+                reveal relationships between plaintext messages.
+            </p>
+
+
+            <h3>10. No Integrity Verification</h3>
+
+            <p>
+                The cipher does not include a mechanism to
+                verify whether ciphertext has been changed
+                during transmission. It cannot independently
+                guarantee message authenticity or integrity.
+            </p>
+
+
+            <h3>11. No Built-in Key Authentication</h3>
+
+            <p>
+                The algorithm does not provide a mechanism
+                to verify the identity of the person who
+                generated or sent an encrypted message.
+            </p>
+
+
+            <h3>12. Limited Alphabet Support</h3>
+
+            <p>
+                The traditional algorithm operates on the
+                English alphabet from A to Z. Numbers,
+                punctuation, spaces and other languages
+                require additional implementation rules.
+            </p>
+
+
+            <h3>13. Error Propagation During Decryption</h3>
+
+            <p>
+                Since plaintext characters are used to generate
+                later keystream characters, an incorrect
+                recovered plaintext character can affect
+                subsequent decryption positions.
+            </p>
+
+
+            <h3>14. Limited Practical Security</h3>
+
+            <p>
+                The cipher lacks the security features and
+                cryptographic strength required by modern
+                communication systems. It should only be
+                used for educational purposes.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= COUNTERMEASURES ================= -->
+
+    <section id="countermeasures" class="section">
+
+        <h2>Countermeasures and Protection</h2>
+
+        <p class="su
